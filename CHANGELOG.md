@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.7.29] - 2026-12-28
+
+### Fixed
+- **Line breaks other than `\n` in `Grid` and `Card` text**: a string
+  child (or a `Card` body) was only split at `\n`, so a `\r\n`, a lone
+  `\r`, `\v`, `\f` or U+2028/U+2029 stayed inside the line when it fit
+  its cell. A `\r` sends the terminal cursor back to column 0, so the rest
+  of the line was drawn over the cell's border or the column beside it.
+  Every line break `str.splitlines()` honours now starts a new line, as
+  `\n` does.
+- **`GridCell` titles with U+2028 or U+2029**: these line separators were
+  left in the border title (only `\n` and `\r` became spaces), which
+  could break the top border line. They now become spaces like the other
+  line breaks, in card titles too.
+
 ## [3.7.28] - 2026-12-21
 
 ### Fixed
